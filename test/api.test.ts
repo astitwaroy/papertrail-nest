@@ -46,3 +46,18 @@ test('the server rejects bad moves and changes nothing', async () => {
   expect(after.order.stage).toBe('RECEIVED');
   expect(after.history).toEqual([]);
 });
+test('customers see only their reference and a message, never the hold reason', async () => {
+  const paused = await post('/api/track', { reference: 'PT-1004', email: 'lucas.pereira@example.com' });
+  expect(Object.keys(paused.body)).toEqual(['reference', 'message']);
+  expect(paused.body.message).not.toContain('Passport');
+});
+
+test('tracking ignores case and spaces, and never says which detail was wrong', async () => {
+  const untidy = { reference: ' pt-1003', email: 'MEI.tanaka@example.com ' };
+  expect((await post('/api/track', untidy)).body.reference).toBe('PT-1003');
+
+  const wrongEmail = await post('/api/track', { reference: 'PT-1003', email: 'x@example.com' });
+  const wrongReference = await post('/api/track', { reference: 'PT-9', email: 'x@example.com' });
+  expect(wrongEmail.status).toBe(404);
+  expect(wrongEmail).toEqual(wrongReference);
+});
