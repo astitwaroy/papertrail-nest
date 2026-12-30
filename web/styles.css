@@ -1,0 +1,9 @@
+body { max-width: 1000px; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.5; color: #222; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ddd; }
+label { display: inline-block; margin: 0 1rem 1rem 0; }
+input, select { display: block; padding: 0.4rem; font: inherit; }
+button { padding: 0.4rem 1rem; font: inherit; }
+.LATE { color: #b3261e; font-weight: 600; }
+.AT_RISK { color: #8a5300; font-weight: 600; }
+.error { color: #b3261e; }

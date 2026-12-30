@@ -3,19 +3,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsc && node dist/src/main.js",
+    "start": "tsc && vite build && node dist/src/main.js",
     "test": "vitest run --dir test"
   },
   "dependencies": {
     "@nestjs/common": "^12.8.0",
     "@nestjs/core": "^12.8.0",
     "@nestjs/platform-express": "^12.8.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "5.9",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
