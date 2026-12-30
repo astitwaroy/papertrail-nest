@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
 import type { OrderView } from '../src/orders.service.js';
+import type { pickTen } from '../src/picks.js';
 import { STAGES } from '../src/rules.js';
 import { api, LABELS } from './api.js';
 
 export function OrderList() {
   const [orders, setOrders] = useState<OrderView[]>([]);
+  const [picks, setPicks] = useState<ReturnType<typeof pickTen>>([]);
   const [stage, setStage] = useState('');
   const [timing, setTiming] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api('/api/orders').then(setOrders, (e: Error) => setError(e.message));
+    const showError = (e: Error) => setError(e.message);
+    api('/api/orders').then(setOrders, showError);
+    api('/api/orders/picks').then(setPicks, showError);
   }, []);
 
   const shown = orders.filter(
@@ -19,8 +23,18 @@ export function OrderList() {
 
   return (
     <>
-      <h1>Orders</h1>
       {error && <p className="error">{error}</p>}
+      <h1>Work on these first</h1>
+      <ol>
+        {picks.map((order) => (
+          <li key={order.reference}>
+            <a href={`/?order=${order.reference}`}>{order.reference}</a> {order.customerName}:{' '}
+            {LABELS[order.stage]}, needed by {order.deadline}
+          </li>
+        ))}
+      </ol>
+
+      <h1>All orders</h1>
       <label>
         Stage
         <select value={stage} onChange={(e) => setStage(e.target.value)}>

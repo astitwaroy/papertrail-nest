@@ -1,5 +1,7 @@
 import { BadRequestException, Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { TODAY } from './config.js';
 import { OrdersService } from './orders.service.js';
+import { pickTen } from './picks.js';
 import type { Move } from './rules.js';
 
 /** Anything that isn't text becomes "", so the checks below reject it. */
@@ -12,6 +14,12 @@ export class OrdersController {
   @Get()
   list() {
     return this.orders.list();
+  }
+
+  // This must stay above ':reference', or Nest would look for an order called "picks".
+  @Get('picks')
+  picks() {
+    return pickTen(this.orders.list(), TODAY);
   }
 
   @Get(':reference')
