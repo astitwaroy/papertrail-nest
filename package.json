@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsc && node dist/src/main.js"
+    "start": "tsc && node dist/src/main.js",
+    "test": "vitest run --dir test"
   },
   "dependencies": {
     "@nestjs/common": "^12.8.0",
@@ -14,6 +15,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
-    "typescript": "5.9"
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
   }
 }
