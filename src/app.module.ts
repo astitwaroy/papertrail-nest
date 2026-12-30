@@ -1,12 +1,9 @@
-import { Controller, Get, Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { OrdersController } from './orders.controller.js';
+import { OrdersService } from './orders.service.js';
 
-@Controller('api/health')
-class HealthController {
-  @Get()
-  check() {
-    return { ok: true };
-  }
-}
-
-@Module({ controllers: [HealthController] })
+@Module({
+  controllers: [OrdersController],
+  providers: [OrdersService],
+})
 export class AppModule {}
